@@ -100,7 +100,7 @@ public class cotizacionDb implements dbMetodos {
             this.sqlConsulta.setDate(6, cot.getFecha());
             // nota la fecha debe de ser del paquete java.sql.Date;
             this.sqlConsulta.setInt(7, cot.getStatus());
-            this.sqlConsulta.setInt(8, cot.getIdCotizacion());
+            this.sqlConsulta.setInt(8, cot.getIdcotizacion());
  
             id = this.sqlConsulta.executeUpdate();
             this.cerrar();

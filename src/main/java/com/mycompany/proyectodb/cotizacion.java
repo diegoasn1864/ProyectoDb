@@ -3,6 +3,8 @@ package com.mycompany.proyectodb;
 
 import java.sql.Date;
 
+import java.sql.Date;
+
 public class cotizacion {
 
     private int idCotizacion;
@@ -39,7 +41,7 @@ public class cotizacion {
     }
 
     // get y set
-    public int getIdCotizacion() {
+    public int getIdcotizacion() {
         return idCotizacion;
     }
 
