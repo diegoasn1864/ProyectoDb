@@ -1,36 +1,57 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
- */
+
 package com.mycompany.proyectodb;
 
 
 import java.util.Calendar;
 import java.util.Locale;
 import javax.swing.JOptionPane;
+import java.sql.ResultSet;
 
-/**
- *
- * @author Diego
- */
+
+
 public class jdlCotizacion extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(jdlCotizacion.class.getName());
 
-    /**
-     * Creates new form jdlCotizacion
-     */
-    public jdlCotizacion(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
+ public jdlCotizacion(java.awt.Frame parent, boolean modal) {
+    super(parent, modal);
+    initComponents();
+    this.setSize(1000, 700);
+    this.limpiar();
+    this.deshabilitar();
+}
+   
+ 
+    public boolean validar(){
+    boolean  exito = false;
+    if( this.txtNumCotizacion.getText().isEmpty() ||  this.txtDescripcion.getText().isEmpty() ||
+       this.txtNumCotizacion.getText().isEmpty() ||
+       this.txtPrecio.getText().isEmpty()) exito = false;
+            else exito = true;
+    return exito;
+}
+   
+   public void llenarTabla(int status ){
+    CotizacionDb db = new CotizacionDb();
+    ResultSet rs ;
+    if(status==0){
+        rs=db.buscarActivos();
+        db.mostrarTabla(rs, tbDatos);
     }
+
+    if(status==1){
+        rs=db.buscarNoActivos();
+        db.mostrarTabla(rs, tbDatos);
+    }
+}
+    
     public void limpiar(){
     this.jdcFecha.setDate(Calendar.getInstance().getTime()); 
     this.txtDescripcion.setText("");
     this.txtNumCotizacion.setText("");
     this.txtPrecio.setText("");
     this.rdb12.setSelected(true);
-    this.spnPorcentaje.setValue(0); // Se agrego esta linea
+    this.spnPorcentaje.setValue(0); 
     this.lblPagoInicial.setText("$ 0.0");
     this.lblPagoMensual.setText("$ 0.0");
     this.lblTotalFin.setText("$ 0.0");
@@ -38,31 +59,35 @@ public class jdlCotizacion extends javax.swing.JDialog {
 }
     
 public void habilitar(){
-    this.txtNumCotizacion.setEnabled(true);// Se agreggo esta linea
+    this.txtNumCotizacion.setEnabled(true);
     this.txtDescripcion.setEnabled(true);
     this.txtPrecio.setEnabled(true);
-    this.spnPorcentaje.setEnabled(true);// Se agreggo esta linea
+    this.spnPorcentaje.setEnabled(true);
     this.rdb12.setEnabled(true);
     this.rdb24.setEnabled(true);
     this.rdb36.setEnabled(true);
     this.rdb48.setEnabled(true);
     this.btnGuardar.setEnabled(true);
+    this.btnHabilitar.setEnabled(false);
+    this.btnDeshabilitar.setEnabled(true);
 }
 
 public void deshabilitar() {
-    this.txtNumCotizacion.setEnabled(false);
-    this.txtDescripcion.setEnabled(false);
-    this.txtPrecio.setEnabled(false);
-    this.spnPorcentaje.setEnabled(false);
-    this.jdcFecha.setEnabled(false);
-    this.rdb12.setEnabled(false);
-    this.rdb24.setEnabled(false);
-    this.rdb36.setEnabled(false);
-    this.rdb48.setEnabled(false);
-    this.btnGuardar.setEnabled(false);
+    this.txtNumCotizacion.setEnabled(true);
+    this.txtDescripcion.setEnabled(true);
+    this.txtPrecio.setEnabled(true);
+    this.spnPorcentaje.setEnabled(true);
+    this.jdcFecha.setEnabled(true);
+    this.rdb12.setEnabled(true);
+    this.rdb24.setEnabled(true);
+    this.rdb36.setEnabled(true);
+    this.rdb48.setEnabled(true);
+    this.btnGuardar.setEnabled(true);
+    this.btnHabilitar.setEnabled(false);
+    this.btnDeshabilitar.setEnabled(false);
 }
 
-public boolean validar() {
+public boolean Validar() {
     boolean exito = true;
     if (this.txtNumCotizacion.getText().isEmpty()
             || this.txtDescripcion.getText().isEmpty()
@@ -72,9 +97,9 @@ public boolean validar() {
     return exito;
 }
 
-public cotizacion llenarObjeto() {
+public Cotizacion llenarObjeto() {
     int plazos = 0;
-    cotizacion cot = new cotizacion();
+    Cotizacion cot = new Cotizacion();
     cot.setNumCotizacion(this.txtNumCotizacion.getText());
     cot.setDescripcion(this.txtDescripcion.getText());
     cot.setPrecio(Float.parseFloat(this.txtPrecio.getText()));
@@ -89,30 +114,30 @@ public cotizacion llenarObjeto() {
     return cot;
 }
 
-public void mostrarDatos(cotizacion cot) {
-    this.txtNumCotizacion.setText(cot.getNumCotizacion());
-    this.txtDescripcion.setText(cot.getDescripcion());
-    this.txtPrecio.setText(String.valueOf(cot.getPrecio()));
-    this.spnPorcentaje.setValue((int) cot.getPorcentaje());
-    this.jdcFecha.setDate(cot.getFecha());
-    switch (cot.getPlazos()) {
-        case 12: this.rdb12.setSelected(true); break;
-        case 24: this.rdb24.setSelected(true); break;
-        case 36: this.rdb36.setSelected(true); break;
-        case 48: this.rdb48.setSelected(true); break;
-    }
+public void mostrarDatos(Cotizacion con){
+    
+
+    this.txtNumCotizacion.setText(con.getNumCotizacion());
+    this.txtPrecio.setText(String.valueOf(con.getPrecio()));
+    this.spnPorcentaje.setValue(con.getPorcentaje());
+    switch(con.getPlazos()){
+        case 12: this.rdb12.setSelected(true);break;
+        case 24: this.rdb24.setSelected(true);break;
+        case 36: this.rdb36.setSelected(true);break;
+        case 48: this.rdb48.setSelected(true);break;
+ }
+
+     this.jdcFecha.setDate(con.getFecha());
+    this.lblPagoInicial.setText(String.valueOf(con.calcularPagoInicial()));
+    this.lblTotalFin.setText(String.valueOf(con.calcularTotalFin()));
+    this.lblPagoMensual.setText(String.valueOf(con.calcularPagoMenual()));
+}
+    public void mostrarMensaje(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje);
 }
 
-public void mostrarMensaje(String mensaje) {
-    JOptionPane.showMessageDialog(this, mensaje);
-}
 
-
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
+   
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -120,7 +145,7 @@ public void mostrarMensaje(String mensaje) {
         btnNuevo = new javax.swing.JButton();
         btnGuardar = new javax.swing.JButton();
         btnDeshabilitar = new javax.swing.JButton();
-        habilitar = new javax.swing.JButton();
+        btnHabilitar = new javax.swing.JButton();
         btnCerrar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
@@ -167,10 +192,10 @@ public void mostrarMensaje(String mensaje) {
         getContentPane().add(btnDeshabilitar);
         btnDeshabilitar.setBounds(670, 170, 92, 35);
 
-        habilitar.setText("Habilitar");
-        habilitar.addActionListener(this::habilitarActionPerformed);
-        getContentPane().add(habilitar);
-        habilitar.setBounds(670, 220, 94, 36);
+        btnHabilitar.setText("Habilitar");
+        btnHabilitar.addActionListener(this::btnHabilitarActionPerformed);
+        getContentPane().add(btnHabilitar);
+        btnHabilitar.setBounds(670, 220, 94, 36);
 
         btnCerrar.setText("Cerrar");
         btnCerrar.addActionListener(this::btnCerrarActionPerformed);
@@ -290,7 +315,7 @@ public void mostrarMensaje(String mensaje) {
 
         jLabel2.setText("Fecha");
         getContentPane().add(jLabel2);
-        jLabel2.setBounds(470, 30, 30, 16);
+        jLabel2.setBounds(470, 30, 50, 16);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -301,9 +326,9 @@ public void mostrarMensaje(String mensaje) {
     this.txtNumCotizacion.requestFocus();
     }//GEN-LAST:event_btnNuevoActionPerformed
 
-    private void habilitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_habilitarActionPerformed
+    private void btnHabilitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHabilitarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_habilitarActionPerformed
+    }//GEN-LAST:event_btnHabilitarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
@@ -329,28 +354,9 @@ public void mostrarMensaje(String mensaje) {
     }
     }//GEN-LAST:event_btnCerrarActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
+   
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the dialog */
+      
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
@@ -372,10 +378,10 @@ public void mostrarMensaje(String mensaje) {
     private javax.swing.JButton btnCerrar;
     private javax.swing.JButton btnDeshabilitar;
     private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnHabilitar;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnNuevo;
     private javax.swing.JComboBox<String> cmbStatus;
-    private javax.swing.JButton habilitar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

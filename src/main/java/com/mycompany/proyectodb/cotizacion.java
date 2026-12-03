@@ -5,7 +5,7 @@ import java.sql.Date;
 
 import java.sql.Date;
 
-public class cotizacion {
+public class Cotizacion {
 
     private int idCotizacion;
     private String numCotizacion;
@@ -16,8 +16,8 @@ public class cotizacion {
     private Date fecha;
     private int status;
 
-    // constructores
-    public cotizacion() {
+
+    public Cotizacion() {
         this.idCotizacion = 0;
         this.numCotizacion = "";
         this.descripcion = "";
@@ -28,7 +28,7 @@ public class cotizacion {
         this.status = 0;
     }
 
-    public cotizacion(int idCotizacion, String numCotizacion, String descripcion, float porcentaje,
+    public Cotizacion(int idCotizacion, String numCotizacion, String descripcion, float porcentaje,
             float precio, int plazos, Date fecha, int status) {
         this.idCotizacion = idCotizacion;
         this.numCotizacion = numCotizacion;
@@ -40,7 +40,7 @@ public class cotizacion {
         this.status = status;
     }
 
-    // get y set
+  
     public int getIdcotizacion() {
         return idCotizacion;
     }
@@ -105,7 +105,6 @@ public class cotizacion {
         this.status = status;
     }
 
-    // metodos de comportamiento
     public float calcularPagoInicial() {
         float pago = 0.0f;
         pago = this.precio * (this.porcentaje / 100);

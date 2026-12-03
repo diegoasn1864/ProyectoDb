@@ -1,12 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.mycompany.proyectodb;
 
 import java.sql.*;
+import javax.swing.table.DefaultTableModel;
  
-public class cotizacionDb implements dbMetodos {
+public class CotizacionDb implements dbMetodos {
  
     private String MYSQLDRIVE;
     private String SQLURLDB;
@@ -15,18 +13,43 @@ public class cotizacionDb implements dbMetodos {
     private ResultSet registro;
     private String consulta;
  
-    // constructor
-    public cotizacionDb() {
+    public void mostrarTabla( ResultSet r,javax.swing.JTable tabla){
+DefaultTableModel  modelo = new DefaultTableModel();
+try {
+    ResultSetMetaData meta = r.getMetaData();
+    int columnas =  meta.getColumnCount();
+     for(int i =1; i<= columnas; i++ ){
+        System.out.println(i + ":" + meta.getColumnName(i));
+     modelo.addColumn(meta.getColumnName(i));
+     }
+while(r.next()){
+
+Object [] fila = new Object[columnas];
+
+for(int i=0;i<=columnas-1;i++){
+     System.out.println("valor" + r.getObject(i+1));
+    fila[i]= r.getObject(i+1);
+}
+ modelo.addRow(fila);
+ }
+
+ tabla.setModel(modelo);
+
+}catch(SQLException e){
+
+System.err.println("Surgio error al meter en la tabla " + e.getMessage());
+
+}
+}
+    public CotizacionDb() {
         this.MYSQLDRIVE = "com.mysql.cj.jdbc.Driver";
         this.SQLURLDB = "jdbc:mysql://localhost:3306/sistemas?user=root&password=12345";
     }
- 
-    // implementar los metodos de la interface dbMetodos
     @Override
+    
     public boolean abrir() {
         boolean exito = false;
         try {
-            // abrir la base de datos
             this.conexion = DriverManager.getConnection(SQLURLDB);
             exito = true;
         } catch (SQLException e) {
@@ -48,31 +71,28 @@ public class cotizacionDb implements dbMetodos {
         }
         return exito;
     }
- 
     @Override
+    
     public int insertar(Object obj) {
-        cotizacion cot = (cotizacion) obj;
+        Cotizacion cot = (Cotizacion) obj;
         int id = 0;
         try {
             this.abrir();
             this.consulta = "INSERT INTO Cotizacion(numCotizacion,descripcion,"
                     + "precio,porcentaje,plazos,fecha,status)"
-                    + "value(?,?,?,?,?,?,?);";
+                    + "value(?,?,?);";
  
             this.sqlConsulta = this.conexion.prepareStatement(this.consulta);
-            // agregar valores a la consulta
+
             this.sqlConsulta.setString(1, cot.getNumCotizacion());
             this.sqlConsulta.setString(2, cot.getDescripcion());
             this.sqlConsulta.setFloat(3, cot.getPrecio());
             this.sqlConsulta.setFloat(4, cot.getPorcentaje());
             this.sqlConsulta.setInt(5, cot.getPlazos());
             this.sqlConsulta.setDate(6, cot.getFecha());
-            // nota la fecha debe de ser del paquete java.sql.Date;
             this.sqlConsulta.setInt(7, cot.getStatus());
- 
             id = this.sqlConsulta.executeUpdate();
             this.cerrar();
- 
         } catch (SQLException e) {
             System.out.println("Surgio un error " + e.getMessage());
             id = -1;
@@ -82,7 +102,7 @@ public class cotizacionDb implements dbMetodos {
  
     @Override
     public int actualizar(Object obj) {
-        cotizacion cot = (cotizacion) obj;
+        Cotizacion cot = (Cotizacion) obj;
         int id = 0;
         try {
             this.abrir();
@@ -91,20 +111,16 @@ public class cotizacionDb implements dbMetodos {
                     "fecha = ?, status =? where idCotizacion = ?";
  
             this.sqlConsulta = this.conexion.prepareStatement(this.consulta);
-            // agregar valores a la consulta
             this.sqlConsulta.setString(1, cot.getNumCotizacion());
             this.sqlConsulta.setString(2, cot.getDescripcion());
             this.sqlConsulta.setFloat(3, cot.getPrecio());
             this.sqlConsulta.setFloat(4, cot.getPorcentaje());
             this.sqlConsulta.setInt(5, cot.getPlazos());
             this.sqlConsulta.setDate(6, cot.getFecha());
-            // nota la fecha debe de ser del paquete java.sql.Date;
             this.sqlConsulta.setInt(7, cot.getStatus());
             this.sqlConsulta.setInt(8, cot.getIdcotizacion());
- 
             id = this.sqlConsulta.executeUpdate();
             this.cerrar();
- 
         } catch (SQLException e) {
             System.out.println("Surgio un error " + e.getMessage());
             id = -1;
@@ -124,7 +140,6 @@ public class cotizacionDb implements dbMetodos {
             this.sqlConsulta.setInt(2, id);
             idres = this.sqlConsulta.executeUpdate();
             this.cerrar();
- 
         } catch (SQLException e) {
             System.err.println("Surgio un error " + e.getMessage());
             idres = -1;
@@ -150,11 +165,9 @@ public class cotizacionDb implements dbMetodos {
         return idres;
     }
  
-    // ---- Los siguientes metodos NO vienen en el PDF, se completaron ----
- 
     @Override
     public Object buscarId(int id) {
-        cotizacion cot = null;
+        Cotizacion cot = null;
         try {
             this.abrir();
             this.consulta = "select * from Cotizacion where idCotizacion = ?";
@@ -180,7 +193,6 @@ public class cotizacionDb implements dbMetodos {
             this.sqlConsulta = this.conexion.prepareStatement(this.consulta);
             this.sqlConsulta.setInt(1, 0);
             this.registro = this.sqlConsulta.executeQuery();
-            // no se cierra la conexion aqui porque el ResultSet se sigue usando
         } catch (SQLException e) {
             System.err.println("Surgio un error " + e.getMessage());
         }
@@ -196,7 +208,6 @@ public class cotizacionDb implements dbMetodos {
             this.sqlConsulta = this.conexion.prepareStatement(this.consulta);
             this.sqlConsulta.setInt(1, 1);
             this.registro = this.sqlConsulta.executeQuery();
-            // no se cierra la conexion aqui porque el ResultSet se sigue usando
         } catch (SQLException e) {
             System.err.println("Surgio un error " + e.getMessage());
         }
@@ -222,7 +233,7 @@ public class cotizacionDb implements dbMetodos {
  
     @Override
     public Object buscar(String num) {
-        cotizacion cot = null;
+        Cotizacion cot = null;
         try {
             this.abrir();
             this.consulta = "select * from Cotizacion where numCotizacion = ?";
@@ -239,9 +250,9 @@ public class cotizacionDb implements dbMetodos {
         return cot;
     }
  
-    // arma un objeto Cotizacion con el registro actual del ResultSet
-    private cotizacion crearCotizacion(ResultSet rs) throws SQLException {
-        cotizacion cot = new cotizacion();
+   
+    private Cotizacion crearCotizacion(ResultSet rs) throws SQLException {
+        Cotizacion cot = new Cotizacion();
         cot.setIdCotizacion(rs.getInt("idCotizacion"));
         cot.setNumCotizacion(rs.getString("numCotizacion"));
         cot.setDescripcion(rs.getString("descripcion"));
