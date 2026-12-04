@@ -15,39 +15,38 @@ public class jdlMenu extends javax.swing.JDialog {
         
     }
     
-  
-
-  
+ 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Pantalla = new javax.swing.JDesktopPane();
+        pantalla = new javax.swing.JDesktopPane();
         jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenu();
         Cotizacion = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        javax.swing.GroupLayout PantallaLayout = new javax.swing.GroupLayout(Pantalla);
-        Pantalla.setLayout(PantallaLayout);
-        PantallaLayout.setHorizontalGroup(
-            PantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 436, Short.MAX_VALUE)
+        javax.swing.GroupLayout pantallaLayout = new javax.swing.GroupLayout(pantalla);
+        pantalla.setLayout(pantallaLayout);
+        pantallaLayout.setHorizontalGroup(
+            pantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 1047, Short.MAX_VALUE)
         );
-        PantallaLayout.setVerticalGroup(
-            PantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 277, Short.MAX_VALUE)
+        pantallaLayout.setVerticalGroup(
+            pantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 645, Short.MAX_VALUE)
         );
 
-        jMenu1.setText("Menu");
+        jMenuItem1.setText("Menu");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
 
-        Cotizacion.setText("jMenuItem1");
+        Cotizacion.setText("Cotizacion");
         Cotizacion.addActionListener(this::CotizacionActionPerformed);
-        jMenu1.add(Cotizacion);
+        jMenuItem1.add(Cotizacion);
 
-        jMenuBar1.add(jMenu1);
+        jMenuBar1.add(jMenuItem1);
 
         jMenu2.setText("Edit");
         jMenuBar1.add(jMenu2);
@@ -59,12 +58,14 @@ public class jdlMenu extends javax.swing.JDialog {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(Pantalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pantalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Pantalla, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pantalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -72,14 +73,30 @@ public class jdlMenu extends javax.swing.JDialog {
 
     private void CotizacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CotizacionActionPerformed
       
-    jdlCotizacion jcotizacion = new jdlCotizacion(new javax.swing.JFrame(), true);
+    jdlCotizacion jcotizacion = new jdlCotizacion();
 
-    Dimension psize = this.Pantalla.getSize();
+    this.pantalla.add(jcotizacion);
+
+    Dimension psize = this.pantalla.getSize();
     Dimension pmenu = jcotizacion.getSize();
 
-    jcotizacion.setLocation(psize.width - pmenu.width, psize.height - pmenu.height);
+    jcotizacion.setLocation(psize.width - pmenu.width, psize.height-pmenu.height);
     jcotizacion.setVisible(true);
     }//GEN-LAST:event_CotizacionActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+        System.out.println("clic");
+        jdlCotizacion jcotizacion = new jdlCotizacion();
+
+this.pantalla.add(jcotizacion);
+
+Dimension psize = this.pantalla.getSize();
+Dimension pmenu = jcotizacion.getSize();
+
+jcotizacion.setLocation(psize.width - pmenu.width, psize.height-pmenu.height);
+jcotizacion.setVisible(true);
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     
     public static void main(String args[]) {
@@ -107,9 +124,9 @@ public class jdlMenu extends javax.swing.JDialog {
 }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem Cotizacion;
-    private javax.swing.JDesktopPane Pantalla;
-    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenu jMenuItem1;
+    private javax.swing.JDesktopPane pantalla;
     // End of variables declaration//GEN-END:variables
 }

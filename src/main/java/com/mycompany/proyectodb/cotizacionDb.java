@@ -42,17 +42,19 @@ System.err.println("Surgio error al meter en la tabla " + e.getMessage());
 }
 }
     public CotizacionDb() {
-        this.MYSQLDRIVE = "com.mysql.cj.jdbc.Driver";
-        this.SQLURLDB = "jdbc:mysql://localhost:3306/sistemas?user=root&password=12345";
+        this.MYSQLDRIVE = "com.mysql.jdbc.Driver";
+        this.SQLURLDB = "jdbc:mysql://localhost:3306/sistemas?user=root&password=hM1864xx@@";
     }
     @Override
     
     public boolean abrir() {
+        
         boolean exito = false;
         try {
             this.conexion = DriverManager.getConnection(SQLURLDB);
             exito = true;
         } catch (SQLException e) {
+            System.out.println(e.getMessage());
             exito = false;
         }
         return exito;
@@ -80,7 +82,7 @@ System.err.println("Surgio error al meter en la tabla " + e.getMessage());
             this.abrir();
             this.consulta = "INSERT INTO Cotizacion(numCotizacion,descripcion,"
                     + "precio,porcentaje,plazos,fecha,status)"
-                    + "value(?,?,?);";
+                  + "value(?,?,?,?,?,?,?);";
  
             this.sqlConsulta = this.conexion.prepareStatement(this.consulta);
 
@@ -92,7 +94,6 @@ System.err.println("Surgio error al meter en la tabla " + e.getMessage());
             this.sqlConsulta.setDate(6, cot.getFecha());
             this.sqlConsulta.setInt(7, cot.getStatus());
             id = this.sqlConsulta.executeUpdate();
-            this.cerrar();
         } catch (SQLException e) {
             System.out.println("Surgio un error " + e.getMessage());
             id = -1;
@@ -118,9 +119,8 @@ System.err.println("Surgio error al meter en la tabla " + e.getMessage());
             this.sqlConsulta.setInt(5, cot.getPlazos());
             this.sqlConsulta.setDate(6, cot.getFecha());
             this.sqlConsulta.setInt(7, cot.getStatus());
-            this.sqlConsulta.setInt(8, cot.getIdcotizacion());
+            this.sqlConsulta.setInt(8, cot.getIdCotizacion());
             id = this.sqlConsulta.executeUpdate();
-            this.cerrar();
         } catch (SQLException e) {
             System.out.println("Surgio un error " + e.getMessage());
             id = -1;
@@ -167,7 +167,7 @@ System.err.println("Surgio error al meter en la tabla " + e.getMessage());
  
     @Override
     public Object buscarId(int id) {
-        Cotizacion cot = null;
+       Cotizacion cot = new Cotizacion();
         try {
             this.abrir();
             this.consulta = "select * from Cotizacion where idCotizacion = ?";
@@ -233,7 +233,7 @@ System.err.println("Surgio error al meter en la tabla " + e.getMessage());
  
     @Override
     public Object buscar(String num) {
-        Cotizacion cot = null;
+        Cotizacion cot = new Cotizacion();
         try {
             this.abrir();
             this.consulta = "select * from Cotizacion where numCotizacion = ?";

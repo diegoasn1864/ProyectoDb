@@ -41,7 +41,7 @@ public class Cotizacion {
     }
 
   
-    public int getIdcotizacion() {
+    public int getIdCotizacion() {
         return idCotizacion;
     }
 
